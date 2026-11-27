@@ -1,105 +1,89 @@
-# 🍔 FancyFood — Full-Stack Food Ordering App
+# 🍔 FancyFood
 
-FancyFood is a full-stack food ordering application. The repository contains the React frontend and Express/MongoDB backend in one place.
+**Your food cravings, made easy.**
 
-## Project structure
+FancyFood is a food-ordering application that lets you explore a menu, choose the items you love, and place orders in one convenient place.
 
-```text
-fancy-food/
-├── public/
-├── src/                    # React frontend
-│   ├── api/
-│   ├── components/
-│   ├── context/
-│   ├── pages/
-│   └── backend/            # Express backend
-│       ├── src/
-│       │   ├── config/
-│       │   ├── controllers/
-│       │   ├── middleware/
-│       │   ├── models/
-│       │   ├── routes/
-│       │   ├── app.js
-│       │   └── server.js
-│       ├── .env.example
-│       └── package.json
-├── package.json
-└── vite.config.js
-```
+## What you can do with FancyFood
 
-## Tech stack
+- **Explore the menu** – Browse the available food items and discover what you would like to order.
+- **Create an account** – Register for an account to access the ordering experience.
+- **Sign in securely** – Log in to your account to continue.
+- **Build your cart** – Add items to your cart and review your selection before checkout.
+- **Place an order** – Continue through checkout to submit your order.
+- **View your orders** – Visit your orders page to see your order history.
 
-**Frontend:** React, Vite, Tailwind CSS, Framer Motion, React Router, Context API.
+## How to use it
 
-**Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt.
+1. Open FancyFood.
+2. Browse the menu and choose the food you want.
+3. Add your selected items to the cart.
+4. Review your cart and proceed to checkout.
+5. Sign in or create an account when prompted.
+6. Complete the checkout flow to place your order.
+7. Return to your account's orders page to review your orders.
 
-## Requirements
+## Getting started
 
-- Node.js 20.19+ (required by the current backend dependency versions)
+FancyFood is currently provided as a project that you can run locally.
+
+### What you need
+
+- Node.js 20.19 or newer
 - npm
-- MongoDB instance
+- MongoDB running locally or a MongoDB connection string
 
-## Setup
+### 1. Get the project
 
-### 1. Install frontend dependencies
+Clone or download this repository, then open a terminal in the project folder.
 
-From the repository root:
+### 2. Install the dependencies
+
+Install the frontend dependencies from the project root:
 
 ```bash
 npm install
 ```
 
-### 2. Configure the backend
+Install the backend dependencies:
 
 ```bash
 cd src/backend
 npm install
 ```
 
-Copy `.env.example` to `.env` in `src/backend` and configure your values:
+### 3. Configure the backend
+
+Inside `src/backend`, copy `.env.example` to a new file named `.env` and add your own configuration:
 
 ```env
-MONGO_URI=mongodb://127.0.0.1:27017/fancyfood
-JWT_SECRET=replace_with_a_long_random_secret
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
 PORT=5001
 ```
 
-Never commit the real `.env` file or expose your database credentials or JWT secret.
+Keep your real `.env` file private. Do not upload it to GitHub or share your database credentials or JWT secret.
 
-### 3. Run the application
+### 4. Start FancyFood
 
-Open two terminals from the repository root.
-
-**Terminal 1 — backend:**
+Run the backend from the project root in one terminal:
 
 ```bash
 npm run server
 ```
 
-**Terminal 2 — frontend:**
+In a second terminal, also from the project root, start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Vite serves the frontend and proxies `/api` requests to the Express server at `http://localhost:5001`.
+Open the local address shown in the frontend terminal in your browser.
 
-## Available scripts
+## A note about the project
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the frontend development server |
-| `npm run build` | Build the frontend for production |
-| `npm run lint` | Run ESLint |
-| `npm run server` | Start backend in development mode |
-| `npm run server:start` | Start backend in production mode |
+FancyFood includes a React-based user interface and an Express/MongoDB backend. The application is intended to be run locally at present; a public live ordering URL is not provided here.
 
-## API endpoints
+---
 
-- `GET /` — backend health check
-- `POST /api/auth/register` — register a user
-- `POST /api/auth/login` — login
-- `GET /api/products` — retrieve products
-- `POST /api/products` — create a product
-- `POST /api/orders` — place an authenticated order
-- `GET /api/orders` — retrieve the authenticated user's orders
+Made with ❤️ for food lovers.
