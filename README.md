@@ -1,74 +1,105 @@
-# React + Vite
+# 🍔 FancyFood — Full-Stack Food Ordering App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+FancyFood is a full-stack food ordering application. The repository contains the React frontend and Express/MongoDB backend in one place.
 
-Currently, two official plugins are available:
+## Project structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```text
+fancy-food/
+├── public/
+├── src/                    # React frontend
+│   ├── api/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   └── backend/            # Express backend
+│       ├── src/
+│       │   ├── config/
+│       │   ├── controllers/
+│       │   ├── middleware/
+│       │   ├── models/
+│       │   ├── routes/
+│       │   ├── app.js
+│       │   └── server.js
+│       ├── .env.example
+│       └── package.json
+├── package.json
+└── vite.config.js
+```
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend:** React, Vite, Tailwind CSS, Framer Motion, React Router, Context API.
 
-## Expanding the ESLint configuration
+**Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Requirements
 
+- Node.js 20.19+ (required by the current backend dependency versions)
+- npm
+- MongoDB instance
 
+## Setup
 
-# 🍔 FancyFood — MERN Food Ordering App
+### 1. Install frontend dependencies
 
-FancyFood is a full-stack food ordering web application built using the MERN stack.  
-It allows users to browse food items, add them to cart, place orders, and track their orders — all with a modern UI and secure authentication.
+From the repository root:
 
----
-
-## ✨ Features
-
-- User Authentication (JWT)
-- Add to Cart & Cart Persistence
-- Secure Checkout Flow
-- Order Placement & Order History
-- Protected Routes
-- Responsive & Modern UI
-- Smooth Animations with Framer Motion
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-- React (Vite)
-- Tailwind CSS
-- Framer Motion
-- React Router
-- Context API
-
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT Authentication
-
----
-
-## 🔐 Authentication
-
-- JWT-based authentication
-- Protected routes on frontend & backend
-- Persistent login using localStorage
-
----
-
-<img width="1850" height="770" alt="image" src="https://github.com/user-attachments/assets/ef3a8d9f-9264-4ea2-9284-204347fb2682" />
-
-## 🚀 Getting Started
-
-### Frontend
 ```bash
 npm install
+```
+
+### 2. Configure the backend
+
+```bash
+cd src/backend
+npm install
+```
+
+Copy `.env.example` to `.env` in `src/backend` and configure your values:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/fancyfood
+JWT_SECRET=replace_with_a_long_random_secret
+PORT=5001
+```
+
+Never commit the real `.env` file or expose your database credentials or JWT secret.
+
+### 3. Run the application
+
+Open two terminals from the repository root.
+
+**Terminal 1 — backend:**
+
+```bash
+npm run server
+```
+
+**Terminal 2 — frontend:**
+
+```bash
 npm run dev
+```
 
+Vite serves the frontend and proxies `/api` requests to the Express server at `http://localhost:5001`.
 
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the frontend development server |
+| `npm run build` | Build the frontend for production |
+| `npm run lint` | Run ESLint |
+| `npm run server` | Start backend in development mode |
+| `npm run server:start` | Start backend in production mode |
+
+## API endpoints
+
+- `GET /` — backend health check
+- `POST /api/auth/register` — register a user
+- `POST /api/auth/login` — login
+- `GET /api/products` — retrieve products
+- `POST /api/products` — create a product
+- `POST /api/orders` — place an authenticated order
+- `GET /api/orders` — retrieve the authenticated user's orders
