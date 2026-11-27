@@ -1,3 +1,22 @@
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and `typescript-eslint`.
+
+---
+
 # 🍔 FancyFood — MERN Food Ordering App
 
 FancyFood is a full-stack food ordering web application built using the MERN stack.  
@@ -43,11 +62,15 @@ It allows users to browse food items, add them to cart, place orders, and track 
 
 ---
 
-<img width="1850" height="770" alt="FancyFood website screenshot" src="https://github.com/user-attachments/assets/ef3a8d9f-9264-4ea2-9284-204347fb2682" />
+## 🖥️ Frontend Screenshots
+
+<img width="1895" height="812" alt="FancyFood website screenshot" src="https://github.com/user-attachments/assets/21d79d10-9fbb-4847-ab8f-e0cec7cbdcad" />
+
+<img width="1850" height="770" alt="FancyFood website screenshot" src="https://github.com/user-attachments/assets/be2591de-abb4-44f5-b4ca-16a636027070" />
 
 ## 🚀 Getting Started — Frontend
 
-From the project root, install the frontend dependencies and start the development server:
+From the project root, install dependencies and start the frontend development server:
 
 ```bash
 npm install
@@ -58,31 +81,37 @@ npm run dev
 
 # ⚙️ Backend Setup
 
-The backend is included in this same repository under `src/backend/`. You do not need to clone a separate backend repository.
+The backend is now included in this same repository under `src/backend/`. You do not need a separate backend repository.
 
-## Backend technologies
+## Backend technology stack
 
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- JWT
+- JWT authentication
 - bcrypt
 
-## Backend installation
+## Requirements
 
-Open a terminal in the project root and install the backend dependencies:
+- Node.js 20.19 or newer
+- npm
+- A running MongoDB instance or MongoDB connection string
+
+## Install backend dependencies
+
+From the project root:
 
 ```bash
 cd src/backend
 npm install
 ```
 
-## Environment configuration
+## Configure environment variables
 
-Inside `src/backend/`, copy `.env.example` and rename the copy to `.env`.
+Inside `src/backend/`, copy `.env.example` to a new file named `.env`.
 
-Add your own MongoDB connection string and a strong JWT secret:
+Add your own values:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
@@ -90,27 +119,29 @@ JWT_SECRET=your_long_random_secret
 PORT=5001
 ```
 
-Keep your actual `.env` file private. Never commit database credentials or JWT secrets to GitHub.
+Keep your real `.env` file private. Never commit database credentials or JWT secrets to GitHub.
 
 ## Run the full application
 
-Start the backend from the project root in the first terminal:
+Open two terminals in the project root.
+
+**Terminal 1 — start the backend:**
 
 ```bash
 npm run server
 ```
 
-Start the frontend from the project root in a second terminal:
+**Terminal 2 — start the frontend:**
 
 ```bash
 npm run dev
 ```
 
-The frontend uses the Vite development proxy to send `/api` requests to the backend running at `http://localhost:5001`.
+The Vite development server proxies frontend `/api` requests to the backend at `http://localhost:5001`.
 
 ## Available commands
 
-| Command | Purpose |
+| Command | Description |
 | --- | --- |
 | `npm run dev` | Start the frontend development server |
 | `npm run build` | Build the frontend for production |
